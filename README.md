@@ -1,0 +1,92 @@
+# MathMap Landing
+
+Landing page for **[MathMap — Diagnose · AI](https://mathmap-ai.onrender.com)**, an AI-assisted mathematics learning platform that traces a student's mistakes back to the misconception and prerequisite skill behind them.
+
+This repository is **separate from the app** on purpose. The app is not modified or imported here.
+
+| | |
+|---|---|
+| Landing page (live) | https://mathmap-ai-tau.vercel.app |
+| App (live demo) | https://mathmap-ai.onrender.com |
+| App repository | https://github.com/HndrxCodes/MathMap-AI |
+| Demo video | https://youtu.be/s2OKHyAU2FI |
+
+## Architecture
+
+Full Next.js (App Router, TypeScript), exported as a **static site** (`output: "export"`). There is no backend, API or database, so it hosts for free on any static host and is fully indexable by search engines.
+
+- React 19 · Next.js 15 · TypeScript · plain CSS (`app/globals.css`)
+- Fonts via `next/font/google`: Plus Jakarta Sans, Inter, JetBrains Mono
+- No animation or UI library. Scroll reveals live in `components/Reveal.tsx`
+- Screenshots in `public/screenshots/` are real captures of the app, not mockups
+
+## Run locally
+
+Requires Node.js 20+ (see `.nvmrc`).
+
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # static site in ./out
+npm start        # serve ./out locally
+```
+
+## Configure
+
+Everything you are likely to change is in `lib/config.ts`:
+
+- `SITE_URL`: production domain (canonical URL, sitemap, Open Graph, JSON-LD)
+- `GSC_VERIFICATION`: Google Search Console HTML-tag verification code
+- `APP_URL`, `GITHUB`, `YT_ID`: external destinations (app, repo, demo video)
+- `SHOTS`: screenshot paths under `public/screenshots/`
+
+When you change the domain, update `SITE_URL` and redeploy so the sitemap and canonical tags follow.
+
+## Structure
+
+```
+app/
+  layout.tsx       SEO metadata, fonts, JSON-LD
+  page.tsx         page composition
+  globals.css      design tokens and all styles
+  sitemap.ts       /sitemap.xml
+  robots.ts        /robots.txt
+components/
+  Navbar.tsx       sticky nav + mobile menu
+  Sections.tsx     Hero … Footer sections
+  Showcase.tsx     product showcase
+  NavigatorDemo.tsx  Navigator walkthrough
+  Shot.tsx         screenshot frames (browser / phone)
+  Logo.tsx         MathMap logo lockup
+  Actions.tsx      Launch App / GitHub / Watch Demo buttons
+  Reveal.tsx       scroll-reveal wrapper
+lib/config.ts      URLs, SEO values, screenshot map
+public/
+  logo/            icon.svg
+  screenshots/     app screenshots (.webp)
+  og-image.jpg     1200×630 social preview (used by Open Graph)
+  google41efb0b9ab38af59.html   Google Search Console verification file
+LICENSE            GNU GPL v3
+```
+
+## Deploy (free)
+
+Import this repo in **Vercel** (framework is detected automatically) or **Cloudflare Pages** (build command `npm run build`, output directory `out`). Every push to `main` redeploys.
+
+After the site is live:
+
+1. Verify the domain in Google Search Console (HTML tag or HTML file, both are already included).
+2. Submit `https://mathmap-ai-tau.vercel.app/sitemap.xml`.
+
+## Notes
+
+- Only capabilities that exist in the app are described on the page. Update the copy and screenshots when the app changes.
+- The page is designed for both desktop and mobile. The app itself is currently mobile-first, which is why screenshots are shown in a phone frame.
+
+## License
+
+Copyright (C) 2026 HndrxCodes
+
+This project is free software, licensed under the **GNU General Public License v3.0** (`GPL-3.0-only`). You may use, study, modify and share it, but any distributed derivative work must also be released under GPL-3.0 with its source code available. See [`LICENSE`](LICENSE) for the full text.
+
+The license grants no rights under trademark law to the MathMap name and logo (GPL-3.0, section 7(e)). The MathMap app, in the separate [`MathMap-AI`](https://github.com/HndrxCodes/MathMap-AI) repository, has its own license.

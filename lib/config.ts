@@ -14,6 +14,6 @@ export const SHOTS = {
 export const TOPICS = [
   "Integer Operations", "Fractions & Decimals", "Basic Algebra", "Exponents & Radicals", "Logarithms", "Factoring", "Quadratic Equations",
   "Linear & Quadratic Inequalities", "Ratios, Percent & Word Problems", "Systems of Equations", "Coordinate Geometry & Graphs",
-  "Basic Geometry & Right-Triangle Trig", "Functions", "Limits",
+  "Basic Geometry & Right-Triangle Trig", "Probability & Statistics Basics", "Functions", "Limits",
 ];
 export const TOPICS_SHOWN = 7;

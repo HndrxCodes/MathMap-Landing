@@ -36,14 +36,36 @@ export function Journey({ steps }: { steps: { t: string; d: string; shot: string
   </div>);
 }
 
-/** First topics are visible; the rest open with the app's dropdown motion. */
+/** One flowing list: chips fill sideways first, then wrap down. The toggle is the last chip in the flow. */
 export function Topics() {
   const [open, set] = useState(false); const head = TOPICS.slice(0, TOPICS_SHOWN), rest = TOPICS.slice(TOPICS_SHOWN);
-  return (<div className="tp">
-    <ul className="chips">{head.map((x) => <li key={x}>{x}</li>)}</ul>
-    <Collapse open={open} id="more-topics"><ul className="chips stag">{rest.map((x, i) => <li key={x} style={{ transitionDelay: open ? `${i * 50}ms` : "0ms" }}>{x}</li>)}</ul></Collapse>
-    <button type="button" className="btn s sm tp-b" aria-expanded={open} aria-controls="more-topics" onClick={() => set(!open)}>{open ? "Show less" : `+ ${rest.length} more topics`}</button>
-  </div>);
+  return (<ul className={`chips flow ${open ? "open" : ""}`}>
+    {head.map((x) => <li key={x}>{x}</li>)}
+    {rest.map((x, i) => <li key={x} className="x" aria-hidden={!open} style={{ transitionDelay: open ? `${i * 45}ms` : "0ms" }}>{x}</li>)}
+    <li className="tg"><button type="button" className="btn s sm" aria-expanded={open} onClick={() => set(!open)}>{open ? "Show less" : `+ ${rest.length} more`}</button></li>
+  </ul>);
+}
+
+/** Mobile: vertical scroll slides the phones sideways (no native overflow, so no vertical drag). Desktop: a plain grid. */
+export function HScroll({ children }: { children: React.ReactNode }) {
+  const outer = useRef<HTMLDivElement>(null), stick = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const o = outer.current!, s = stick.current!, t = track.current!; let raf = 0, range = 0, sh = 0;
+    const mq = matchMedia("(max-width: 900px)");
+    const measure = () => {
+      if (!mq.matches) { o.style.height = ""; t.style.transform = ""; return; }
+      sh = s.offsetHeight; range = Math.max(0, t.scrollWidth - s.clientWidth); o.style.height = `${sh + range * 1.15}px`; tick();
+    };
+    const tick = () => { raf = 0; if (!mq.matches) return;
+      const top = o.getBoundingClientRect().top, stickTop = parseFloat(getComputedStyle(s).top) || 0, total = o.offsetHeight - sh;
+      const p = total > 0 ? Math.min(1, Math.max(0, (stickTop - top) / total)) : 0; t.style.transform = `translate3d(${-p * range}px,0,0)`; };
+    const on = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    measure(); const ro = new ResizeObserver(measure); ro.observe(t); ro.observe(s);
+    addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure); mq.addEventListener("change", measure);
+    t.querySelectorAll("img").forEach((im) => im.addEventListener("load", measure));
+    return () => { cancelAnimationFrame(raf); ro.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); mq.removeEventListener("change", measure); };
+  }, []);
+  return (<div className="hs" ref={outer}><div className="hs-stick" ref={stick}><div className="hs-track" ref={track}>{children}</div></div></div>);
 }
 
 export function Faq({ items }: { items: { q: string; a: string }[] }) {

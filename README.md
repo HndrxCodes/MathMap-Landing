@@ -99,3 +99,11 @@ Copyright (C) 2026 HndrxCodes
 This project is free software, licensed under the **GNU General Public License v3.0** (`GPL-3.0-only`). You may use, study, modify and share it, but any distributed derivative work must also be released under GPL-3.0 with its source code available. See [`LICENSE`](LICENSE) for the full text.
 
 The license grants no rights under trademark law to the MathMap name and logo (GPL-3.0, section 7(e)). The MathMap app, in the separate [`MathMap-AI`](https://github.com/HndrxCodes/MathMap-AI) repository, has its own license.
+
+
+## Landing patch 03 notes
+
+- Hero is vertical: text first, then a 3D globe of the 15 topics (`components/PrereqGraph.tsx`) that blends into the background.
+- `HScroll` (in `components/Interactive.tsx`) slides the SAT & SNBT phones sideways while scrolling on mobile; desktop shows a plain 3-column grid.
+- Topics list flows sideways first, then down; the toggle is the last chip.
+- Headings use Plus Jakarta Sans with looser tracking and word spacing. Phone bezels are thinner.

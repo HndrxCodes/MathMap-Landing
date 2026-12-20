@@ -1,6 +1,6 @@
 import { Reveal } from "./Reveal"; import { Phone, Donut } from "./Shot"; import { Logo } from "./Logo";
 import { AppLink, DemoButton } from "./Actions"; import PrereqGraph from "./PrereqGraph";
-import { Trace, Journey, Topics, Faq } from "./Interactive"; import { GITHUB, SHOTS } from "@/lib/config";
+import { Trace, Journey, Topics, HScroll, Faq } from "./Interactive"; import { GITHUB, SHOTS } from "@/lib/config";
 
 const H = ({ e, t, p, c = false }: { e: string; t: React.ReactNode; p?: string; c?: boolean }) => (<Reveal className={c ? "hd c" : "hd"}><div className="eyebrow">{e}</div><h2>{t}</h2>{p && <p className="lead">{p}</p>}</Reveal>);
 
@@ -108,7 +108,7 @@ export function Exams() {
   const caps = [["1", "Build your practice", "Pick the areas, the difficulty and how many questions. Mixed, or easy first."], ["2", "Practice against the clock", "A timer runs, and every question shows its difficulty and a pace to aim for."], ["3", "Read the pattern", "Results by difficulty and by area, plus the mistake patterns and the root cause behind each."]];
   return (<section id="exams"><div className="wrap">
     <H e="SAT & SNBT" t="Practice for the test, built around your weak spots." p="Don’t grind random questions. Choose what to train, then see exactly what held you back." c />
-    <div className="strip3 ph3">{[SHOTS.areas, SHOTS.timed, SHOTS.insights].map((s, i) => <Reveal key={s} delay={i * 110} as="figure" className="ph"><Phone src={s} alt={caps[i][1]} /><figcaption><span>{caps[i][0]}</span><b>{caps[i][1]}</b><p>{caps[i][2]}</p></figcaption></Reveal>)}</div>
+    <HScroll>{[SHOTS.areas, SHOTS.timed, SHOTS.insights].map((s, i) => <figure key={s} className="ph"><Phone src={s} alt={caps[i][1]} /><figcaption><span>{caps[i][0]}</span><b>{caps[i][1]}</b><p>{caps[i][2]}</p></figcaption></figure>)}</HScroll>
     <Reveal className="warn" delay={80}><i aria-hidden="true">!</i><div><b>Good to know: these are not official questions.</b><p>MathMap’s SAT and SNBT questions are original, written in the style of the real tests. They won’t match the real exams exactly, and difficulty levels are our estimates. Use MathMap to find and fix weak foundations, then confirm with official practice materials.</p></div></Reveal>
   </div></section>);
 }
@@ -131,9 +131,12 @@ export function FaqSection() {
     { q: "What does it cover?", a: "From integer operations and fractions up through algebra, functions and limits, plus SAT-style topics like ratios, systems of equations and coordinate geometry." },
     { q: "What language is it in?", a: "The app is in English. SNBT practice questions are in Indonesian, like the real test." },
   ];
-  return (<section id="faq"><div className="wrap faq-g">
-    <div><H e="Questions" t="Before you start." /><Reveal className="pc small"><Phone src={SHOTS.login} alt="Login screen with Continue with Google and Try as a guest" /><p className="note c">Sign in with Google, or just try it as a guest.</p></Reveal></div>
-    <Reveal><Faq items={items} /></Reveal>
+  return (<section id="faq"><div className="wrap">
+    <H e="Questions" t="Before you start." c />
+    <div className="faq-g">
+      <Reveal className="pc small"><Phone src={SHOTS.login} alt="Login screen with Continue with Google and Try as a guest" /><p className="note c">Sign in with Google, or just try it as a guest.</p></Reveal>
+      <Reveal delay={100}><Faq items={items} /></Reveal>
+    </div>
   </div></section>);
 }
 

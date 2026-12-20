@@ -5,7 +5,7 @@ export default function Navbar() {
   const [sc, setSc] = useState(false), [open, setOpen] = useState(false), [p, setP] = useState(0);
   useEffect(() => { const f = () => { setSc(scrollY > 20); const h = document.documentElement.scrollHeight - innerHeight; setP(h > 0 ? scrollY / h : 0); };
     f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
-  const L = [["Features", "#features"], ["How It Works", "#how"], ["Technology", "#tech"], ["About", "#about"]];
+  const L = [["How it works", "#how"], ["Learning path", "#path"], ["SAT & SNBT", "#exams"], ["FAQ", "#faq"]];
   return (<><div className="bar" style={{ transform: `scaleX(${p})` }} />
     <nav className={`nav ${sc ? "sc" : ""}`}><div className="pill">
       <a href="#top" aria-label="MathMap"><Logo /></a>

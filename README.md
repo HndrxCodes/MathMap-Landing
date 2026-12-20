@@ -18,9 +18,13 @@ This repository is **separate from the app** on purpose. The app is not modified
 Full Next.js (App Router, TypeScript), exported as a **static site** (`output: "export"`). There is no backend, API or database, so it hosts for free on any static host and is fully indexable by search engines.
 
 - React 19 · Next.js 15 · TypeScript · plain CSS (`app/globals.css`)
-- Fonts via `next/font/google`: Plus Jakarta Sans, Inter, JetBrains Mono
-- No animation or UI library. Scroll reveals live in `components/Reveal.tsx`
+- Fonts via `next/font/google`: Plus Jakarta Sans (headings), IBM Plex Sans (descriptions, same as the app), Inter (buttons), JetBrains Mono (labels)
+- No animation or UI library. The hero 3D map is a small canvas renderer (`components/PrereqGraph.tsx`): drag to rotate, tap a topic to trace its prerequisites
 - Screenshots in `public/screenshots/` are real captures of the app, not mockups
+
+## Page narrative
+
+Hero (the hook: "Something earlier never clicked") → Problem (why studying harder does not help) → The idea (a wrong answer is a symptom, traced down the prerequisite chain) → Score vs diagnosis → How it works → Learning path and topics → Tutor and Navigator → SAT & SNBT practice (with a clear note that questions are not official) → What the AI does and does not do → FAQ → Final CTA.
 
 ## Run locally
 
@@ -41,6 +45,7 @@ Everything you are likely to change is in `lib/config.ts`:
 - `GSC_VERIFICATION`: Google Search Console HTML-tag verification code
 - `APP_URL`, `GITHUB`, `YT_ID`: external destinations (app, repo, demo video)
 - `SHOTS`: screenshot paths under `public/screenshots/`
+- `TOPICS`, `TOPICS_SHOWN`: the topic list in "What MathMap maps". The first `TOPICS_SHOWN` are visible and the rest expand. Keep it in sync with the app
 
 When you change the domain, update `SITE_URL` and redeploy so the sitemap and canonical tags follow.
 
@@ -55,17 +60,17 @@ app/
   robots.ts        /robots.txt
 components/
   Navbar.tsx       sticky nav + mobile menu
-  Sections.tsx     Hero … Footer sections
-  Showcase.tsx     product showcase
-  NavigatorDemo.tsx  Navigator walkthrough
-  Shot.tsx         screenshot frames (browser / phone)
+  Sections.tsx     Hero … Footer sections (copy lives here)
+  PrereqGraph.tsx  draggable 3D prerequisite map (canvas, no dependencies)
+  Interactive.tsx  scroll-lit chain, sticky phone journey, topic list, FAQ, shared dropdown motion
+  Shot.tsx         phone frame and donut chart
   Logo.tsx         MathMap logo lockup
-  Actions.tsx      Launch App / GitHub / Watch Demo buttons
+  Actions.tsx      Launch App / Watch Demo buttons
   Reveal.tsx       scroll-reveal wrapper
-lib/config.ts      URLs, SEO values, screenshot map
+lib/config.ts      URLs, SEO values, screenshot map, topic list
 public/
   logo/            icon.svg
-  screenshots/     app screenshots (.webp)
+  screenshots/     app screenshots (.webp, 540×1060)
   og-image.jpg     1200×630 social preview (used by Open Graph)
   google41efb0b9ab38af59.html   Google Search Console verification file
 LICENSE            GNU GPL v3
@@ -83,6 +88,7 @@ After the site is live:
 ## Notes
 
 - The landing page and the app are two separate deployments: `mathmap-ai.web.id` is this page, `app.mathmap-ai.web.id` is the app. Every Launch button points to the app.
+- The SAT and SNBT questions in the app are original and written in the style of the real tests. The page says so on purpose: they are not official items and difficulty levels are estimates. Keep that wording when editing the copy.
 - Only capabilities that exist in the app are described on the page. Update the copy and screenshots when the app changes.
 - The page is designed for both desktop and mobile. The app itself is currently mobile-first, which is why screenshots are shown in a phone frame.
 

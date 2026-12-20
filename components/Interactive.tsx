@@ -1,0 +1,54 @@
+"use client";
+import { useEffect, useRef, useState } from "react";
+import { Phone } from "./Shot";
+import { TOPICS, TOPICS_SHOWN } from "@/lib/config";
+
+/** Height animation shared by topics and FAQ: same ease-out as the app's dropdowns, children rise in 50 ms apart. */
+export function Collapse({ open, children, id }: { open: boolean; children: React.ReactNode; id?: string }) {
+  return (<div id={id} className={`col ${open ? "open" : ""}`}><div className="col-in">{children}</div></div>);
+}
+
+/** Scroll-lit chain: each step lights up as it reaches the middle of the screen. */
+export function Trace({ steps }: { steps: { tag: string; t: string; d: string }[] }) {
+  const refs = useRef<(HTMLLIElement | null)[]>([]); const [lit, setLit] = useState<boolean[]>(() => steps.map(() => false));
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => setLit((p) => { const n = [...p]; es.forEach((e) => { const i = refs.current.indexOf(e.target as HTMLLIElement);
+      if (i >= 0) n[i] = e.isIntersecting || e.boundingClientRect.top < 0; }); return n; }), { rootMargin: "0px 0px -38% 0px" });
+    refs.current.forEach((el) => el && io.observe(el)); return () => io.disconnect(); }, []);
+  const C = ["#22d3ee", "#5b8cff", "#8b5cf6", "#d946ef"];
+  return (<ol className="trace">{steps.map((s, i) => (
+    <li key={s.t} ref={(el) => { refs.current[i] = el; }} className={`${lit[i] ? "on" : ""} ${lit[i + 1] ? "next" : ""}`} style={{ "--c": C[i % 4], "--c2": C[(i + 1) % 4] } as React.CSSProperties}>
+      <span className="tn" aria-hidden="true" /><div><small>{s.tag}</small><h3>{s.t}</h3><p>{s.d}</p></div></li>))}</ol>);
+}
+
+/** Desktop: a sticky phone swaps its screen as each step scrolls into view. Mobile: each step carries its own phone. */
+export function Journey({ steps }: { steps: { t: string; d: string; shot: string; alt: string }[] }) {
+  const [a, setA] = useState(0); const refs = useRef<(HTMLElement | null)[]>([]);
+  useEffect(() => {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setA(refs.current.indexOf(e.target as HTMLElement)); }), { rootMargin: "-42% 0px -42% 0px" });
+    refs.current.forEach((el) => el && io.observe(el)); return () => io.disconnect(); }, []);
+  return (<div className="jr">
+    <div className="jr-steps">{steps.map((s, i) => (
+      <article key={s.t} ref={(el) => { refs.current[i] = el; }} className={`jr-step ${a === i ? "on" : ""}`}>
+        <span className="jr-n">0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p>
+        <div className="jr-inline"><Phone src={s.shot} alt={s.alt} /></div></article>))}</div>
+    <div className="jr-stick" aria-hidden="true"><div className="jr-phone">{steps.map((s, i) => <div key={s.t} className={`jr-s ${a === i ? "on" : ""}`}><Phone src={s.shot} alt="" /></div>)}</div></div>
+  </div>);
+}
+
+/** First topics are visible; the rest open with the app's dropdown motion. */
+export function Topics() {
+  const [open, set] = useState(false); const head = TOPICS.slice(0, TOPICS_SHOWN), rest = TOPICS.slice(TOPICS_SHOWN);
+  return (<div className="tp">
+    <ul className="chips">{head.map((x) => <li key={x}>{x}</li>)}</ul>
+    <Collapse open={open} id="more-topics"><ul className="chips stag">{rest.map((x, i) => <li key={x} style={{ transitionDelay: open ? `${i * 50}ms` : "0ms" }}>{x}</li>)}</ul></Collapse>
+    <button type="button" className="btn s sm tp-b" aria-expanded={open} aria-controls="more-topics" onClick={() => set(!open)}>{open ? "Show less" : `+ ${rest.length} more topics`}</button>
+  </div>);
+}
+
+export function Faq({ items }: { items: { q: string; a: string }[] }) {
+  const [o, set] = useState<number | null>(null);
+  return (<div className="faq">{items.map((it, i) => (<div key={it.q} className={`fq ${o === i ? "on" : ""}`}>
+    <button type="button" aria-expanded={o === i} aria-controls={`fq${i}`} onClick={() => set(o === i ? null : i)}><span>{it.q}</span><i aria-hidden="true" /></button>
+    <Collapse open={o === i} id={`fq${i}`}><p>{it.a}</p></Collapse></div>))}</div>);
+}

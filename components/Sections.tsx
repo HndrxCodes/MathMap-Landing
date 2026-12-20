@@ -4,9 +4,9 @@ export function Hero() {
   return (<section className="hero" id="top"><div className="grid-bg" /><div className="wrap c">
     <Reveal><span className="badge">✦ Intelligent mathematics learning</span></Reveal>
     <Reveal delay={80} as="h1">Understand where you struggle.<br /><span className="grad">Discover where to begin.</span></Reveal>
-    <Reveal delay={160} as="p" className="sub">Go beyond right and wrong answers. Discover the misconceptions behind your mistakes and build a learning path that starts with what you actually need.</Reveal>
+    <Reveal delay={160} as="p" className="sub">Go beyond right and wrong answers. MathMap finds the misconceptions behind your mistakes and builds a learning path from what you actually need. Made for students preparing for SAT, SNBT and school exams.</Reveal>
     <Reveal delay={240} className="cta"><AppLink>Start Diagnosing →</AppLink><DemoButton /></Reveal>
-    <Reveal delay={280} as="p" className="hint">Works best on your phone · First load may take a few seconds</Reveal>
+    <Reveal delay={280} as="p" className="hint">Free to try · No sign-in needed · Works best on your phone</Reveal>
     <Reveal delay={360} className="hp"><Phone className="side l" src={SHOTS.menu} alt="MathMap goal selection" /><Phone className="mid" src={SHOTS.result} alt="MathMap diagnostic result and learning path" /><Phone className="side r" src={SHOTS.question} alt="MathMap diagnostic question" /></Reveal>
   </div></section>);
 }
@@ -19,17 +19,17 @@ export function Problem() {
       <p className="note">Illustrative example, not real student data.</p></div></div></section>);
 }
 export function Diagnosis() {
-  const T = [["Integer Operations", "Developing", 0], ["Basic Algebra", "Needs work", 1], ["Factoring", "Needs work", 1], ["Functions", "Needs work", 1]] as const;
-  const P = [[2, 7, 1, "2/10", "Start with Basic Algebra", "Basic Algebra, Factoring and Functions need work. 20 min a day."], [9, 1, 0, "9/10", "Start with Quadratic Equations", "Basic Algebra and Functions are strong. Quadratic Equations is still developing."], [10, 0, 0, "10/10", "What we checked looks solid", "Still to check: Quadratic Equations and Limits."]] as const;
+  const T = [["Integer Operations", "Needs work", 1], ["Fractions & Decimals", "Needs work", 1], ["Basic Algebra", "Needs work", 1], ["Exponents & Radicals", "Not tested yet", 0]] as const;
+  const P = [[2, 6, 0, "2/8", "Start with Integer Operations", "Integer Operations, Fractions & Decimals and Basic Algebra need work. 20 min a day."], [19, 3, 2, "19/24", "Start with Quadratic Equations", "Integer Operations, Basic Algebra and Exponents & Radicals are strong. Fractions & Decimals and Logarithms are developing."], [13, 2, 0, "13/15", "Focused test, focused path", "A topic test on Integer Operations: 13 of 15 correct. Mistakes are traced back through that topic’s prerequisites."]] as const;
   return (<section id="diagnosis"><div className="wrap"><H e="The diagnosis" t="A score says what. A diagnosis says why." p="MathMap doesn’t stop at right or wrong. Every mistake is traced back to the skill it comes from, so you can see exactly where to start." />
     <div className="cmp"><Reveal className="cp a"><small>A SCORE SAYS</small>
-      <div className="dwrap"><Donut c={2} w={7} u={1} size={150} label="2/10" /><ul className="lg"><li><i className="c1" />2 correct</li><li><i className="c2" />7 not quite</li><li><i className="c3" />1 unsure</li></ul></div>
+      <div className="dwrap"><Donut c={2} w={6} u={0} size={150} label="2/8" /><ul className="lg"><li><i className="c1" />2 correct</li><li><i className="c2" />6 not quite</li><li><i className="c3" />0 unsure</li></ul></div>
       <p>Just a number. Nothing about what went wrong or what to do next.</p></Reveal>
-      <Reveal delay={150} className="cp b"><small>MATHMAP SHOWS</small><ul>{T.map(([n, s, k], i) => (<li key={n}><i className={k ? "d1" : "d0"} /><div><b>{n}</b><span>{s}</span></div>{i === 1 && <em>Start here</em>}</li>))}</ul></Reveal></div>
+      <Reveal delay={150} className="cp b"><small>MATHMAP SHOWS</small><ul>{T.map(([n, s, k], i) => (<li key={n}><i className={k ? "d1" : "d0"} /><div><b>{n}</b><span>{s}</span></div>{i === 0 && <em>Start here</em>}</li>))}</ul></Reveal></div>
     <p className="note">From a real MathMap diagnostic.</p>
     <Reveal><h3 className="sub3">Different results, different paths</h3></Reveal>
     <div className="paths">{P.map(([c, w, u, sc, t, d], i) => <Reveal key={sc} delay={i * 120} className="pt"><Donut c={c} w={w} u={u} size={92} label={sc} /><div><h3>{t}</h3><p>{d}</p></div></Reveal>)}</div>
-    <p className="note">Three real MathMap runs. The path follows each student’s own results.</p></div></section>);
+    <p className="note">Real MathMap results. Each path follows the student’s own answers.</p></div></section>);
 }
 export function How() {
   const S = [["Diagnose", "Answer a short set of questions that reveal how you think.", "Quick scan", "Questions → answers"], ["Analyze", "Each mistake is traced back to the skill it comes from.", "Diagnostic map", "Answers → skill gaps"], ["Navigate", "See where to start and what to study, in order.", "Learning path · Navigator", "Skill gaps → plan"], ["Improve", "Practice what needs work and review your history.", "Practice · History", "Practice → progress"]];
@@ -49,11 +49,10 @@ export function Navigator() {
   </div></section>);
 }
 export function Tech() {
-  // VERIFIKASI semua poin ini dengan implementasi di repo MathMap-AI sebelum publish
-  const F = [["Student Response", "Answers from the diagnostic, including “I don’t know”."], ["Error Analysis", "Rule-based checks match each mistake to a known error pattern, such as a sign error or a wrong factor pair."], ["Knowledge Gaps", "Every topic gets a level, such as Developing or Needs work."], ["Learning Path", "A starting topic and daily pace, with Navigator for next steps."]];
+  const F = [["Student Response", "Answers from the adaptive scan, including “I don’t know”."], ["Error Analysis", "Rule-based checks match each mistake to a known error pattern, such as a sign error or a wrong factor pair."], ["Knowledge Gaps", "Every topic gets a level, such as Developing or Needs work."], ["Learning Path", "A starting topic and daily pace, with Navigator for next steps."]];
   return (<section id="tech"><div className="wrap"><H e="Under the hood" t="How a response becomes a path." />
     <div className="flow">{F.map(([a, b], i) => <Reveal key={a} delay={i * 120} className="fn"><div className="k" style={gs(i)}>0{i + 1}</div><h3>{a}</h3><p>{b}</p></Reveal>)}</div>
-    <Reveal className="scope"><h3>What MathMap covers today</h3><div className="chips">{["Integer Operations", "Basic Algebra", "Factoring", "Functions", "Quadratic Equations", "Limits"].map((x) => <span key={x}>{x}</span>)}</div><ul className="ul"><li><b>Find my root cause:</b> a short scan across the prerequisite topics.</li><li><b>Master a topic:</b> dedicated question banks for Basic Algebra and Limits.</li><li><b>Prepare for a test (SAT, CSCA):</b> timed practice with topic choice and per-question pace, built on the same baseline questions.</li></ul></Reveal>
+    <Reveal className="scope"><h3>What MathMap covers today</h3><div className="chips">{["Integer Operations", "Fractions & Decimals", "Basic Algebra", "Exponents & Radicals", "Logarithms", "Quadratic Equations", "Limits", "+ 8 more"].map((x) => <span key={x}>{x}</span>)}</div><ul className="ul"><li><b>Find my root cause:</b> an adaptive scan that gets easier if you struggle and harder if you do well.</li><li><b>Master a topic:</b> a focused test on one topic, with mistakes traced back through its prerequisites.</li><li><b>Prepare for a test (SAT, SNBT or your own exam):</b> timed practice with original questions written in the style of the real tests. They are not official exam items.</li></ul></Reveal>
     <Reveal><p className="src"><a href={GITHUB} target="_blank" rel="noopener">Explore the source code on GitHub ↗</a></p></Reveal></div></section>);
 }
 export function Final() {

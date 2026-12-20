@@ -5,7 +5,7 @@ import "./globals.css";
 const jak = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["700", "800"], variable: "--f-d" });
 const inter = Inter({ subsets: ["latin"], variable: "--f-b" });
 const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["600"], variable: "--f-m" });
-const desc = "MathMap is an AI-assisted mathematics learning platform that finds the misconceptions behind your mistakes and shows you where to begin.";
+const desc = "MathMap is an AI-assisted mathematics learning platform that finds the misconceptions behind your mistakes and shows you where to begin. Made for students preparing for SAT, SNBT and school exams.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "MathMap AI — Math diagnostic and learning path for students",

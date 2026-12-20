@@ -1,13 +1,15 @@
 # MathMap Landing
 
-Landing page for **[MathMap — Diagnose · AI](https://mathmap-ai.onrender.com)**, an AI-assisted mathematics learning platform that traces a student's mistakes back to the misconception and prerequisite skill behind them.
+Landing page for **[MathMap — Diagnose · AI](https://app.mathmap-ai.web.id)**, an AI-assisted mathematics learning platform. MathMap does not stop at right or wrong: it traces each mistake back to the misconception and prerequisite skill behind it, then builds a learning path that starts with what the student actually needs.
+
+**Who it is for:** students preparing for SAT, SNBT or school exams who want to know where to begin, not just how they scored.
 
 This repository is **separate from the app** on purpose. The app is not modified or imported here.
 
 | | |
 |---|---|
-| Landing page (live) | https://mathmap-ai-tau.vercel.app |
-| App (live demo) | https://mathmap-ai.onrender.com |
+| Landing page (live) | https://mathmap-ai.web.id |
+| App (live) | https://app.mathmap-ai.web.id |
 | App repository | https://github.com/HndrxCodes/MathMap-AI |
 | Demo video | https://youtu.be/s2OKHyAU2FI |
 
@@ -71,15 +73,16 @@ LICENSE            GNU GPL v3
 
 ## Deploy (free)
 
-Import this repo in **Vercel** (framework is detected automatically) or **Cloudflare Pages** (build command `npm run build`, output directory `out`). Every push to `main` redeploys.
+Import this repo in **Vercel** (project name `mathmap-ai`, domain `mathmap-ai.web.id`) (framework is detected automatically) or **Cloudflare Pages** (build command `npm run build`, output directory `out`). Every push to `main` redeploys.
 
 After the site is live:
 
 1. Verify the domain in Google Search Console (HTML tag or HTML file, both are already included).
-2. Submit `https://mathmap-ai-tau.vercel.app/sitemap.xml`.
+2. Submit `https://mathmap-ai.web.id/sitemap.xml`.
 
 ## Notes
 
+- The landing page and the app are two separate deployments: `mathmap-ai.web.id` is this page, `app.mathmap-ai.web.id` is the app. Every Launch button points to the app.
 - Only capabilities that exist in the app are described on the page. Update the copy and screenshots when the app changes.
 - The page is designed for both desktop and mobile. The app itself is currently mobile-first, which is why screenshots are shown in a phone frame.
 

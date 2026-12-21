@@ -1,3 +1,4 @@
+:root{--f-d:'Plus Jakarta Sans';--f-b:'Inter';--f-m:'JetBrains Mono';--f-c:'IBM Plex Sans'}
 /* MathMap landing. Tokens follow the app: pure black, flat surfaces, gradient only on brand elements. */
 :root{--bg:#050507;--sf:#0c0b13;--vio:#8A69E8;--mag:#D66BEF;--cy:#00DDEB;--blu:#3B6BFF;--lav:#E8E8F4;--mut:#A5A9C9;--line:rgba(255,255,255,.09);--ease:cubic-bezier(.2,.8,.2,1)}
 *,*::before,*::after{box-sizing:border-box}

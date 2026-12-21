@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, JetBrains_Mono, IBM_Plex_Sans } from "next/font/google";
 import { SITE_URL, GITHUB, GSC_VERIFICATION } from "@/lib/config";
 import "./globals.css";
-const jak = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["700", "800"], variable: "--f-d" });
-const inter = Inter({ subsets: ["latin"], variable: "--f-b" });
-const mono = JetBrains_Mono({ subsets: ["latin"], weight: ["600"], variable: "--f-m" });
-const plex = IBM_Plex_Sans({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--f-c" });
+import "@fontsource/plus-jakarta-sans/latin-600.css";
+import "@fontsource/plus-jakarta-sans/latin-700.css";
+import "@fontsource/plus-jakarta-sans/latin-800.css";
+import "@fontsource/inter/latin-400.css";
+import "@fontsource/inter/latin-500.css";
+import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-700.css";
+import "@fontsource/jetbrains-mono/latin-500.css";
+import "@fontsource/jetbrains-mono/latin-600.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
 const desc = "Struggling with math even after studying? MathMap runs a short adaptive diagnostic, traces your mistakes to the weak foundation skill behind them, and builds a learning path that starts there. For SAT, SNBT and school exams.";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -19,6 +26,6 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#050507", viewportFit: "cover", colorScheme: "dark" };
 const ld = { "@context": "https://schema.org", "@type": "WebApplication", name: "MathMap", applicationCategory: "EducationalApplication", description: desc, url: SITE_URL, sameAs: [GITHUB] };
 export default function Root({ children }: { children: React.ReactNode }) {
-  return (<html lang="en" className={`${jak.variable} ${inter.variable} ${mono.variable} ${plex.variable}`}><body>
+  return (<html lang="en" ><body>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />{children}</body></html>);
 }

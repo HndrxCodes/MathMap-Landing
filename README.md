@@ -115,3 +115,7 @@ The license grants no rights under trademark law to the MathMap name and logo (G
 - The Problem section's punch text sits outside the sticky grid, so the sticky column can no longer run into it.
 - Descriptions use `text-wrap: balance` and 15px on small phones (no one-word last lines); headings are 1–2px larger.
 - New 1200×630 Open Graph image (real logo, headline and two result donuts, no app screenshots; `public/og-image.png|jpg`), referenced with `?v=2` to refresh crawler caches.
+
+## Landing patch 05 notes
+
+- Fonts are self-hosted through `@fontsource/*` (Plus Jakarta Sans, Inter, JetBrains Mono, IBM Plex Sans) instead of `next/font/google`. The Vercel build no longer fetches anything from Google Fonts, which is what made the deployment fail with "An error occurred in `next/font`".

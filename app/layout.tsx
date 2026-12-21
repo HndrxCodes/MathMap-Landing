@@ -12,9 +12,9 @@ export const metadata: Metadata = {
   title: "MathMap — Find the root cause of your math struggles",
   verification: GSC_VERIFICATION ? { google: GSC_VERIFICATION } : undefined,
   description: desc, alternates: { canonical: "/" },
-  openGraph: { title: "MathMap — Diagnose · AI", description: desc, type: "website", siteName: "MathMap", url: "/",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "MathMap — Diagnose · AI", type: "image/jpeg" }] },
-  twitter: { card: "summary_large_image", title: "MathMap — Diagnose · AI", description: desc, images: ["/og-image.jpg"] }, icons: { icon: "/logo/icon.svg" },
+  openGraph: { title: "MathMap — Find the root cause of your math struggles", description: desc, type: "website", siteName: "MathMap", url: "/",
+    images: [{ url: "/og-image.jpg?v=2", width: 1200, height: 630, alt: "MathMap — You’re not bad at math. Something earlier never clicked.", type: "image/jpeg" }] },
+  twitter: { card: "summary_large_image", title: "MathMap — Find the root cause of your math struggles", description: desc, images: ["/og-image.jpg?v=2"] }, icons: { icon: "/logo/icon.svg" },
 };
 export const viewport: Viewport = { themeColor: "#050507", viewportFit: "cover", colorScheme: "dark" };
 const ld = { "@context": "https://schema.org", "@type": "WebApplication", name: "MathMap", applicationCategory: "EducationalApplication", description: desc, url: SITE_URL, sameAs: [GITHUB] };

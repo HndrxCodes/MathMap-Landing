@@ -107,3 +107,11 @@ The license grants no rights under trademark law to the MathMap name and logo (G
 - `HScroll` (in `components/Interactive.tsx`) slides the SAT & SNBT phones sideways while scrolling on mobile; desktop shows a plain 3-column grid.
 - Topics list flows sideways first, then down; the toggle is the last chip.
 - Headings use Plus Jakarta Sans with looser tracking and word spacing. Phone bezels are thinner.
+
+## Landing patch 04 notes
+
+- Wordmark uses the app's gradient (`#d946ef → #8b5cf6 → #22d3ee`, 135°). The final CTA uses the exact same gradient with a flat 40% dark tint (no glow); text contrast ≥ 7:1 behind the copy.
+- "How it works" keeps one sticky phone; the four screens crossfade with a soft blur morph. The active step is the last one whose heading passed mid-screen (the first step is active at the start).
+- The Problem section's punch text sits outside the sticky grid, so the sticky column can no longer run into it.
+- Descriptions use `text-wrap: balance` and 15px on small phones (no one-word last lines); headings are 1–2px larger.
+- New 1200×630 Open Graph image (real logo, headline and two result donuts, no app screenshots; `public/og-image.png|jpg`), referenced with `?v=2` to refresh crawler caches.

@@ -26,9 +26,11 @@ export function Problem() {
   const P = [["I follow the lesson, then freeze on the exercise.", "The lesson quietly assumes skills you were supposed to have by now."],
     ["I memorize formulas, and they’re gone a week later.", "A formula only sticks when you understand the steps under it. Without them it’s pure recall."],
     ["I get it wrong again and can’t tell why.", "A wrong answer rarely points at its own cause. The cause is usually a few chapters back."]];
-  return (<section id="problem"><div className="wrap two">
-    <div className="two-l"><H e="Sound familiar?" t="You study. It still doesn’t stick." p="Most students don’t fail at the chapter they’re on. They fail because something underneath it is shaky, and nobody has shown them which thing." /></div>
-    <div className="sym">{P.map(([a, b], i) => <Reveal key={a} delay={i * 110} className="sy"><span>0{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></Reveal>)}</div>
+  return (<section id="problem"><div className="wrap">
+    <div className="two">
+      <div className="two-l"><H e="Sound familiar?" t="You study. It still doesn’t stick." p="Most students don’t fail at the chapter they’re on. They fail because something underneath it is shaky, and nobody has shown them which thing." /></div>
+      <div className="sym">{P.map(([a, b], i) => <Reveal key={a} delay={i * 110} className="sy"><span>0{i + 1}</span><div><h3>{a}</h3><p>{b}</p></div></Reveal>)}</div>
+    </div>
     <Reveal className="punch"><p>Another chapter won’t fix a weak foundation.<br /><b>Finding the one skill that never clicked will.</b></p></Reveal>
   </div></section>);
 }

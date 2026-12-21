@@ -21,18 +21,25 @@ export function Trace({ steps }: { steps: { tag: string; t: string; d: string }[
       <span className="tn" aria-hidden="true" /><div><small>{s.tag}</small><h3>{s.t}</h3><p>{s.d}</p></div></li>))}</ol>);
 }
 
-/** Desktop: a sticky phone swaps its screen as each step scrolls into view. Mobile: each step carries its own phone. */
+/** Desktop: one sticky phone; its screen morphs to the next as the matching step reaches the middle of the screen.
+ *  Mobile: each step carries its own phone. All screens are eager, so nothing loads (and blinks) at the swap. */
 export function Journey({ steps }: { steps: { t: string; d: string; shot: string; alt: string }[] }) {
   const [a, setA] = useState(0); const refs = useRef<(HTMLElement | null)[]>([]);
   useEffect(() => {
-    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) setA(refs.current.indexOf(e.target as HTMLElement)); }), { rootMargin: "-42% 0px -42% 0px" });
-    refs.current.forEach((el) => el && io.observe(el)); return () => io.disconnect(); }, []);
+    let raf = 0;
+    const calc = () => { raf = 0; const mid = innerHeight * 0.5; let k = 0;
+      refs.current.forEach((el, i) => { const h = el && el.querySelector("h3"); if (h && h.getBoundingClientRect().top <= mid) k = i; }); setA(k); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
+    calc(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
+    return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on); };
+  }, []);
   return (<div className="jr">
     <div className="jr-steps">{steps.map((s, i) => (
       <article key={s.t} ref={(el) => { refs.current[i] = el; }} className={`jr-step ${a === i ? "on" : ""}`}>
         <span className="jr-n">0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p>
         <div className="jr-inline"><Phone src={s.shot} alt={s.alt} /></div></article>))}</div>
-    <div className="jr-stick" aria-hidden="true"><div className="jr-phone">{steps.map((s, i) => <div key={s.t} className={`jr-s ${a === i ? "on" : ""}`}><Phone src={s.shot} alt="" /></div>)}</div></div>
+    <div className="jr-stick"><div className="phone jr-phone" role="img" aria-label={steps[a].alt}>
+      {steps.map((s, i) => <img key={s.t} src={s.shot} alt="" width={540} height={1060} loading="eager" decoding="async" aria-hidden="true" className={`jr-s ${a === i ? "on" : ""}`} />)}</div></div>
   </div>);
 }
 

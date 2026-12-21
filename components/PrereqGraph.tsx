@@ -77,24 +77,24 @@ export default function PrereqGraph() {
       const pulse = reduce ? 0.5 : (Math.sin(now / 520) + 1) / 2;
       // atmosphere
       const g0 = ctx.createRadialGradient(w / 2, h / 2, U * R * 0.2, w / 2, h / 2, U * R * 1.55);
-      g0.addColorStop(0, "rgba(91,91,255,.10)"); g0.addColorStop(0.6, "rgba(139,92,246,.06)"); g0.addColorStop(1, "rgba(139,92,246,0)");
+      g0.addColorStop(0, "rgba(91,91,255,.26)"); g0.addColorStop(0.6, "rgba(139,92,246,.14)"); g0.addColorStop(1, "rgba(139,92,246,0)");
       ctx.fillStyle = g0; ctx.fillRect(0, 0, w, h);
       // dust and wireframe: the body of the planet
-      for (const v of DUST) { const p = P(v), d = da(p[2]); ctx.fillStyle = `rgba(190,200,255,${0.1 + 0.4 * d})`; ctx.fillRect(p[0], p[1], 1.1, 1.1); }
+      for (const v of DUST) { const p = P(v), d = da(p[2]); ctx.fillStyle = `rgba(200,210,255,${0.3 + 0.65 * d})`; ctx.fillRect(p[0], p[1], 1.1, 1.1); }
       ctx.lineWidth = 1;
       for (const ln of WIRE) { let a = P(ln[0]); for (let i = 1; i < ln.length; i++) { const bb = P(ln[i]); const d = da((a[2] + bb[2]) / 2);
-        ctx.strokeStyle = `rgba(160,170,255,${0.025 + 0.07 * d})`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(bb[0], bb[1]); ctx.stroke(); a = bb; } }
+        ctx.strokeStyle = `rgba(170,180,255,${0.08 + 0.2 * d})`; ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(bb[0], bb[1]); ctx.stroke(); a = bb; } }
       // edges
       EDGES.forEach(([ch, pr], k) => { const on = chain.has(ch) && chain.has(pr), A = ARCS[k]; let a = P(A[0]);
         for (let i = 1; i < A.length; i++) { const bb = P(A[i]), d = da((a[2] + bb[2]) / 2);
           ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(bb[0], bb[1]);
           if (on) { ctx.strokeStyle = grad(i / A.length, 0.35 + 0.65 * d); ctx.lineWidth = 1.2 + 1.8 * d; }
-          else { ctx.strokeStyle = `rgba(190,200,255,${0.05 + 0.2 * d})`; ctx.lineWidth = 1; }
+          else { ctx.strokeStyle = `rgba(200,210,255,${0.14 + 0.38 * d})`; ctx.lineWidth = 1; }
           ctx.stroke(); a = bb; } });
       // nodes
       nodes = NODES.map((n) => { const p = P(UNIT[n.id]); return { id: n.id, x: p[0], y: p[1], z: p[2], s: p[3] }; });
       for (const p of [...nodes].sort((a, b2) => a.z - b2.z)) { const isSel = p.id === cur, isAnc = anc.has(p.id), root = isAnc && BY[p.id].from.length === 0, inCh = chain.has(p.id), d = da(p.z);
-        const al = (inCh ? 1 : 0.45) * (0.3 + 0.7 * d), r = (isSel ? 7.5 : isAnc ? 6 : 4) * p.s;
+        const al = (inCh ? 1 : 0.75) * (0.45 + 0.55 * d), r = (isSel ? 7.5 : isAnc ? 6 : 4) * p.s;
         if (isSel || root) { const col = isSel ? "#22d3ee" : "#d946ef", rr = r + 12 + pulse * 8; const g = ctx.createRadialGradient(p.x, p.y, r, p.x, p.y, rr);
           g.addColorStop(0, col + "66"); g.addColorStop(1, col + "00"); ctx.globalAlpha = al; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, rr, 0, 7); ctx.fill(); }
         ctx.globalAlpha = al; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, 7); ctx.fillStyle = isSel ? "#22d3ee" : root ? "#d946ef" : "#0c0b13"; ctx.fill();

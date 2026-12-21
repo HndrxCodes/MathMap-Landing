@@ -119,3 +119,9 @@ The license grants no rights under trademark law to the MathMap name and logo (G
 ## Landing patch 05 notes
 
 - Fonts are self-hosted through `@fontsource/*` (Plus Jakarta Sans, Inter, JetBrains Mono, IBM Plex Sans) instead of `next/font/google`. The Vercel build no longer fetches anything from Google Fonts, which is what made the deployment fail with "An error occurred in `next/font`".
+
+## Landing patch 06 notes
+
+- Desktop "How it works": the phone screens now fill the bezel exactly (the global `.phone img` rule was overriding their width and height), so the right edge and the bottom of the frame are visible.
+- The final CTA is back to the original deep violet→blue gradient with the blue glow, so the glass buttons read as glass again; `.btn.s` got a slightly stronger glass look.
+- The 3D globe is brighter (atmosphere, dust, wireframe, arcs and inactive nodes), and its edge fade starts later.

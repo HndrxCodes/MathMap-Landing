@@ -90,6 +90,14 @@ export function Path() {
         <Reveal as="li" delay={240}><b>Practice, then re-check.</b> Watch a topic move from Needs work to Developing.</Reveal>
       </ul></div>
     <Reveal className="pc" delay={120}><Phone src={SHOTS.learning} alt="Learning path listing topics with Strong, Developing and Needs work levels and a Start here marker" /></Reveal>
+    <Reveal className="deep">
+      <h3>Some topics go further.</h3>
+      <p>Full lessons you can play with: move a slider, watch the picture change, then try it yourself. Available now for Factoring, Quadratic Equations and Limits.</p>
+      <picture>
+        <source media="(max-width: 700px)" srcSet="/screenshots/lesson-widget.webp" width={940} height={482} />
+        <img src="/screenshots/lesson-desktop.webp" width={1600} height={828} loading="lazy" decoding="async" alt="The Factoring lesson on a computer: the page list on the left and an area model of (x + 3)(x + 2) with two sliders" />
+      </picture>
+    </Reveal>
     <div className="cover"><Reveal><div className="eyebrow">What MathMap maps</div><p className="lead">From the basics of integers and fractions up through algebra, functions and limits.</p><Topics /></Reveal></div>
   </div></section>);
 }

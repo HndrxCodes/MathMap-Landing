@@ -101,15 +101,16 @@ h2{font-size:clamp(32px,4.6vw,50px);font-weight:800;letter-spacing:-.012em;line-
 
 /* ===== How it works: sticky phone ===== */
 .jr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(40px,7vw,112px);margin-top:clamp(32px,5vw,64px)}
-.jr-step{min-height:70vh;display:flex;flex-direction:column;justify-content:center;opacity:.35;transition:opacity .45s var(--ease)}.jr-step.on{opacity:1}
+.jr-step{display:flex;flex-direction:column;justify-content:flex-start;opacity:.35;transition:opacity .45s var(--ease)}.jr-step.on{opacity:1}
 .jr-n{font:600 13px var(--f-m);color:var(--cy)}.jr-step h3{font-size:clamp(26px,3.2vw,38px);margin:12px 0 16px;letter-spacing:-.005em}.jr-step p{color:var(--mut);max-width:440px;font-size:17px}
 .jr-inline{display:none}
-.jr{--pw:min(290px,calc((100vh - 160px)/1.98));--ph:calc(var(--pw)*1066/540)}
-/* The sticky box is exactly as tall as the phone, so at the end the phone's top lines up with the last step's text. */
+.jr{--pw:min(290px,calc((100vh - 160px)/1.98));--ph:calc(var(--pw)*1066/540);--gap:clamp(380px,55vh,500px)}
+/* Every step is the same height and starts at its top, so the phone lines up with the first and last step's text.
+   The last step is exactly as tall as the phone: that is where the sticky phone stops. */
 .jr-stick{position:sticky;top:max(96px,calc(50vh - var(--ph)/2));align-self:start;height:var(--ph);display:grid;place-items:start center}
-.jr-step:last-child{min-height:var(--ph);justify-content:flex-start}
+.jr-step{height:var(--gap)}.jr-step:last-child{height:var(--ph)}
 .phone.jr-phone{position:relative;width:min(var(--pw),100%);aspect-ratio:540/1066}
-.phone.jr-phone{padding:3px;overflow:hidden}.phone.jr-phone img.jr-s{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:23px;opacity:0;filter:blur(7px);transform:scale(1.04);z-index:1;transition:opacity .01s linear 1s,filter .01s linear 1s,transform .01s linear 1s}.phone.jr-phone img.jr-s.on{opacity:1;filter:none;transform:none;z-index:2;transition:opacity 1s cubic-bezier(.4,0,.2,1),filter 1s cubic-bezier(.4,0,.2,1),transform 1.2s var(--ease)}
+.phone.jr-phone{padding:3px;overflow:hidden}.phone.jr-phone img.jr-s{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);object-fit:cover;border-radius:23px;opacity:0;filter:blur(7px);transform:scale(1.04);z-index:1;transition:opacity .01s linear .6s,filter .01s linear .6s,transform .01s linear .6s}.phone.jr-phone img.jr-s.on{opacity:1;filter:none;transform:none;z-index:2;transition:opacity .6s cubic-bezier(.4,0,.2,1),filter .6s cubic-bezier(.4,0,.2,1),transform .7s var(--ease)}
 
 /* ===== Phones ===== */
 .phone{border-radius:26px;padding:3px;border:0;background:linear-gradient(160deg,rgba(214,107,239,.8),rgba(59,107,255,.55) 55%,rgba(0,221,235,.65));box-shadow:0 30px 80px rgba(0,0,0,.55);width:min(270px,34vw);flex:none}
@@ -165,7 +166,7 @@ footer{padding:56px 0 40px;border-top:1px solid var(--line);font-size:14px;color
  .two,.two2,.two2.flip{grid-template-columns:1fr}.faq-g{grid-template-columns:1fr;justify-items:center}.faq-g>*{width:100%}.faq-g .pc.small .phone{width:min(210px,56vw)}.two-l{position:static}
  .pg-cv{height:clamp(380px,112vw,520px)}
  .strip3,.tr3,.paths{grid-template-columns:1fr}.pt .dn{width:84px;height:84px}.cmp{grid-template-columns:1fr}
- .jr{display:block}.jr-stick{display:none}.jr-step,.jr-step:last-child{min-height:0;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.jr-step:first-child{border-top:0}.jr-inline{display:flex;justify-content:center;margin-top:26px}.jr-inline .phone{width:min(260px,70vw)}
+ .jr{display:block}.jr-stick{display:none}.jr-step,.jr-step:last-child{height:auto;opacity:1;padding:36px 0;border-top:1px solid var(--line)}.jr-step:first-child{border-top:0}.jr-inline{display:flex;justify-content:center;margin-top:26px}.jr-inline .phone{width:min(260px,70vw)}
  .two2 .pc{order:-1}.two2.flip .duo{order:-1}
  /* Learning path: heading, then phone, then bullet points, so the phone is not read as part of the section above. */
  #path .two2>div:first-child{display:contents}#path .two2 .pc{order:1}#path .ck{order:2;margin-top:0}#path .cover{order:3}

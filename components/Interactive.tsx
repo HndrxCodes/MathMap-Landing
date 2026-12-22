@@ -24,11 +24,15 @@ export function Trace({ steps }: { steps: { tag: string; t: string; d: string }[
 /** Desktop: one sticky phone; its screen morphs to the next as the matching step reaches the middle of the screen.
  *  Mobile: each step carries its own phone. All screens are eager, so nothing loads (and blinks) at the swap. */
 export function Journey({ steps }: { steps: { t: string; d: string; shot: string; alt: string }[] }) {
-  const [a, setA] = useState(0); const refs = useRef<(HTMLElement | null)[]>([]);
+  const [a, setA] = useState(0); const refs = useRef<(HTMLElement | null)[]>([]); const box = useRef<HTMLDivElement>(null);
   useEffect(() => {
     let raf = 0;
-    const calc = () => { raf = 0; const mid = innerHeight * 0.5; let k = 0;
-      refs.current.forEach((el, i) => { const h = el && el.querySelector("h3"); if (h && h.getBoundingClientRect().top <= mid) k = i; }); setA(k); };
+    // A step takes over the screen when its text reaches the middle of the window, and never later than halfway
+    // between the previous step and the top of the phone, so the morph is done when text and phone line up.
+    const calc = () => { raf = 0; let k = 0; const stick = box.current, first = refs.current[0];
+      if (!stick || !first) return;
+      const at = Math.min(innerHeight * 0.5, (parseFloat(getComputedStyle(stick).top) || 0) + first.offsetHeight * 0.5);
+      refs.current.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= at) k = i; }); setA(k); };
     const on = () => { if (!raf) raf = requestAnimationFrame(calc); };
     calc(); addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
     return () => { cancelAnimationFrame(raf); removeEventListener("scroll", on); removeEventListener("resize", on); };
@@ -38,7 +42,7 @@ export function Journey({ steps }: { steps: { t: string; d: string; shot: string
       <article key={s.t} ref={(el) => { refs.current[i] = el; }} className={`jr-step ${a === i ? "on" : ""}`}>
         <span className="jr-n">0{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p>
         <div className="jr-inline"><Phone src={s.shot} alt={s.alt} /></div></article>))}</div>
-    <div className="jr-stick"><div className="phone jr-phone" role="img" aria-label={steps[a].alt}>
+    <div className="jr-stick" ref={box}><div className="phone jr-phone" role="img" aria-label={steps[a].alt}>
       {steps.map((s, i) => <img key={s.t} src={s.shot} alt="" width={540} height={1060} loading="eager" decoding="async" aria-hidden="true" className={`jr-s ${a === i ? "on" : ""}`} />)}</div></div>
   </div>);
 }

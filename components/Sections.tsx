@@ -159,6 +159,6 @@ export function Final() {
 export function Footer() {
   return (<footer><div className="wrap"><div className="fg"><div><Logo sub /><p className="mut" style={{ maxWidth: 300 }}>Understand the gap. Discover the path. Master mathematics.</p></div>
     <div className="fl"><a href="#how">How It Works</a><a href="#path">Learning Path</a><a href="#exams">SAT & SNBT</a><AppLink className="">Launch App</AppLink></div>
-    <div className="fl"><a href={GITHUB} target="_blank" rel="noopener">GitHub</a><a href="https://youtu.be/s2OKHyAU2FI" target="_blank" rel="noopener">YouTube demo</a></div></div>
+    <div className="fl"><a href={GITHUB} target="_blank" rel="noopener">GitHub</a><a href="https://youtu.be/CWCqICXxet4" target="_blank" rel="noopener">YouTube demo</a></div></div>
     <div className="copy">© {new Date().getFullYear()} MathMap. All rights reserved.</div></div></footer>);
 }

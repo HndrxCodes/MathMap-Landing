@@ -11,7 +11,7 @@ This repository is **separate from the app** on purpose. The app is not modified
 | Landing page (live) | https://mathmap-ai.web.id |
 | App (live) | https://app.mathmap-ai.web.id |
 | App repository | https://github.com/HndrxCodes/MathMap-AI |
-| Demo video | https://youtu.be/s2OKHyAU2FI |
+| Demo video | https://youtu.be/CWCqICXxet4 |
 
 ## Architecture
 
